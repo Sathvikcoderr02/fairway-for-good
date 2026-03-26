@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Golf Charity Subscription Platform
 
-## Getting Started
+PRD-first implementation for the Digital Heroes sample assignment.
 
-First, run the development server:
+## Current Build
+
+- Innovative non-traditional UI direction focused on impact-first storytelling
+- Pages: `home`, `signup`, `charities`, `dashboard`, `admin`
+- Auth pages: `login`, `register`
+- Role-gated routes via `src/proxy.ts`
+- Core business logic:
+  - `src/lib/score.ts` latest-5 Stableford rolling logic
+  - `src/lib/draw.ts` random + algorithmic draw generation
+  - `src/lib/prize.ts` 40/35/25 pool split + 5-match rollover
+- Data layer:
+  - `src/lib/platform-data.ts` service functions for dashboards and score updates
+  - Supabase server client scaffolding in `src/lib/supabase-server.ts`
+- Stripe scaffolding:
+  - `POST /api/stripe/checkout`
+  - `POST /api/stripe/webhook`
+- Operations endpoints:
+  - `POST /api/scores`
+  - `POST /api/draw/simulate`
+  - `POST /api/draw/publish`
+  - `POST /api/prize`
+  - `GET /api/dashboard`
+  - `GET /api/admin/overview`
+- Auth endpoints:
+  - `POST /api/auth/register`
+  - `POST /api/auth/login`
+  - `POST /api/auth/logout`
+  - `GET /api/auth/me`
+- Admin charity CRUD endpoints:
+  - `GET /api/admin/charities`
+  - `POST /api/admin/charities`
+  - `PATCH /api/admin/charities/[id]`
+  - `DELETE /api/admin/charities/[id]`
+- Winner verification and payout endpoints:
+  - `GET /api/winner-proofs`
+  - `POST /api/winner-proofs`
+  - `GET /api/admin/winner-proofs`
+  - `PATCH /api/admin/winner-proofs/[id]/review`
+  - `GET /api/admin/payouts`
+  - `PATCH /api/admin/payouts/[id]/pay`
+- Supabase schema, SQL rolling-score function, and RLS policy scaffolding in `supabase/schema.sql`
+
+## Local Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set environment variables from `.env.example` before enabling live Supabase and Stripe integration.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Next Modules
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Replace fallback demo session mode fully with Supabase SSR token validation in proxy.
+2. Persist subscriptions/draws/winners with full CRUD admin flows.
+3. Replace proof URL input with direct Supabase Storage uploads.
+4. Add email notifications and scheduled monthly draw jobs.
+5. Add integration tests for payments, draw publishing, and payouts.
